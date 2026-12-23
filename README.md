@@ -56,6 +56,18 @@ Kaggle에서 LibriSpeech dev-clean 음성 18개를 6개 녹음으로 구성했�
 
 [Kaggle 실행 노트북](https://www.kaggle.com/code/asjiu0/synclens-subtitle-synchronization-benchmark/edit)
 
+### 210개 구간 확장 결과
+
+동일한 210개 구간에 깨끗한 음성과 10dB 가우시안 잡음을 적용했습니다. Kaggle GPU에서 Whisper 세 크기를 비교했습니다.
+
+| 모델 | 깨끗한 음성 MAE / F1 | 10dB 잡음 MAE / F1 |
+| --- | ---: | ---: |
+| tiny.en | 389.0ms / 0.954 | 444.7ms / 0.927 |
+| base.en | 438.6ms / 0.848 | 493.0ms / 0.833 |
+| small.en | 419.3ms / 0.874 | 458.5ms / 0.863 |
+
+전체 수치와 정렬 성공률은 [results_210.csv](results_210.csv)에 있습니다. MAE는 세 모델이 공통으로 정렬한 구간에서 계산했습니다. GPU 결과의 시간은 CPU 초기 실험과 직접 비교할 수 없습니다.
+
 ### 확장 벤치마크
 
 ```bash

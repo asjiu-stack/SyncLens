@@ -2,6 +2,7 @@ import io
 import re
 import tarfile
 import urllib.request
+from pathlib import Path
 from difflib import SequenceMatcher
 from time import perf_counter
 
@@ -122,6 +123,38 @@ def add_noise(recordings, snr_db=10, seed=42):
     return noisy
 
 
+def preload_cuda_libraries():
+    """Allow CTranslate2 to find NVIDIA wheels in Linux notebook environments."""
+    import os
+    if os.name != "posix":
+        return []
+    import ctypes
+    import sys
+    handles = []
+    for pattern in ("nvidia/cublas/lib/libcublasLt.so.12",
+                    "nvidia/cublas/lib/libcublas.so.12",
+                    "nvidia/cudnn/lib/libcudnn.so.9"):
+        path = next((p for root in map(Path, sys.path) for p in root.glob(pattern)), None)
+        if path:
+            handles.append(ctypes.CDLL(str(path), mode=ctypes.RTLD_GLOBAL))
+    return handles
+
+
+def detection_metrics(common):
+    from sklearn.metrics import precision_recall_fscore_support
+    flags = common.copy()
+    flags["shift"] = flags["cue"].map({0: 0.0, 1: 0.8, 2: 1.05})
+    flags["actual"] = flags["shift"] > 0.4
+    flags["estimated"] = ((flags.pred_start-flags.true_start-flags["shift"]).abs()
+                          + (flags.pred_end-flags.true_end-flags["shift"]).abs()) / 2 > 0.4
+    scores = []
+    for name, group in flags.groupby("model"):
+        p, r, f, _ = precision_recall_fscore_support(
+            group.actual, group.estimated, average="binary", zero_division=0)
+        scores.append(dict(model=name, precision=p, recall=r, detection_f1=f))
+    return pd.DataFrame(scores).set_index("model")
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="Compare subtitle boundary alignment")
@@ -131,12 +164,14 @@ def main():
     args = parser.parse_args()
     if args.clips < 3 or args.clips % 3:
         parser.error("--clips must be a positive multiple of 3")
+    cuda_handles = preload_cuda_libraries() if args.device == "cuda" else []
     clips = load_clips(args.clips)
     recordings = [make_recording(clips[i:i+3]) for i in range(0, len(clips), 3)]
     all_rows, summaries = [], []
     for condition, waves in [("clean", recordings), ("noise", add_noise(recordings, args.noise_snr))]:
         rows = run_benchmark(waves, device=args.device)
-        summary, _ = summarize(rows)
+        summary, common = summarize(rows)
+        summary = summary.join(detection_metrics(common))
         rows["condition"] = condition
         summary["condition"] = condition
         all_rows.append(rows)
