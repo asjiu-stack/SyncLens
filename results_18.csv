@@ -1,0 +1,5 @@
+model,before_ms,after_ms,coverage,detection_f1
+tiny.en,1050,311.250,1.0,0.960
+base.en,1050,364.861,1.0,0.857
+small.en,1050,350.694,1.0,0.923
+wav2vec2-CTC,1050,372.361,1.0,0.923
