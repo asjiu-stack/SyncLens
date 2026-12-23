@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="SyncLens project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#222840"/><stop offset="1" stop-color="#151a26"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#9bb8ff" stroke-opacity=".12"/></pattern>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
+  <rect x="710" width="490" height="260" fill="url(#grid)"/>
+  <path d="M56 47 H85" stroke="#9bb8ff" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="98" y="52" fill="#9bb8ff" font-size="13" font-weight="700" letter-spacing="2.1">PERSONAL 05 / SPEECH AI</text>
+    <text x="54" y="139" fill="#f8f8fa" font-size="66" font-weight="700" letter-spacing="-2.5">SyncLens</text>
+    <text x="57" y="187" fill="#d4d9e3" font-size="22">Subtitle timing alignment</text>
+  </g>
+  <g transform="translate(811 9)" color="#9bb8ff" fill="none" stroke="#9bb8ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 115 H34 L46 85 60 146 75 56 90 168 106 81 122 140 138 67
+               153 151 170 92 186 130 202 73 218 151 235 95 251 115 H305" stroke-width="3"/>
+      <rect x="40" y="181" width="244" height="36" rx="8" opacity=".65"/>
+      <path d="M59 199 H143 M158 199 H259" opacity=".7"/>
+    </g>
+  <path d="M56 226 H290" stroke="#9bb8ff" stroke-opacity=".45"/>
+</svg>

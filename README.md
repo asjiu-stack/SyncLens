@@ -1,4 +1,9 @@
-# 🎧 SyncLens
+<p align="center">
+  <img src="./assets/portfolio-cover.svg" alt="SyncLens 프로젝트 표지" width="100%" />
+</p>
+
+<p align="center"><strong>영어 음성과 SRT 자막의 시간 차이를 분석하고 보정하는 도구.</strong></p>
+<p align="center">Python · Whisper · Streamlit</p>
 
 영어 음성과 SRT 자막의 시간 차이를 분석하고 보정하는 도구입니다. Whisper 단어 타임스탬프를 자막 문구와 순서대로 대조합니다. 정렬이 불확실한 구간은 원래 시간을 유지하고 검수 대상으로 표시합니다.
 
